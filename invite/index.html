@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIE·LINK 가족 초대</title>
+<meta property="og:title" content="PIE·LINK 가족 초대"><meta property="og:description" content="눌러서 가족으로 연결하세요.">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;background:#ECEFF6;color:#14213D;display:flex;min-height:100vh;align-items:center;justify-content:center}
+main{background:#fff;border-radius:22px;padding:28px 22px;margin:16px;max-width:420px;width:100%;box-sizing:border-box;text-align:center}
+h1{font-size:1.35em;margin:0 0 6px;color:#1F7A55}p{line-height:1.6;margin:8px 0;color:#4A5672}
+.code{font-size:1.9em;font-weight:800;letter-spacing:.18em;background:#F3F5FA;border-radius:14px;padding:14px;margin:16px 0;color:#14213D}
+a.btn{display:block;background:#1F7A55;color:#fff;text-decoration:none;font-weight:700;padding:16px;border-radius:14px;margin-top:10px;font-size:1.05em}
+a.ghost{background:#E2EFE8;color:#1F7A55}small{color:#7C879E}
+</style></head><body><main>
+<h1>PIE·LINK 가족 초대</h1>
+<p>가족이 건강 기록을 함께 보자고 초대했어요.</p>
+<div class="code" id="code"></div>
+<a class="btn" id="open" href="#">앱에서 초대 받기</a>
+<a class="btn ghost" id="store" href="#">앱이 없다면 설치하기</a>
+<p><small>앱을 설치한 뒤 이 화면으로 돌아와 "앱에서 초대 받기"를 눌러 주세요.</small></p>
+</main><script>
+(function(){
+  var c=(new URLSearchParams(location.search).get('c')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+  var PKG='ai.piehealthcare.pielink', STORE='https://play.google.com/store/apps/details?id='+PKG;
+  var ua=navigator.userAgent, android=/Android/i.test(ua);
+  document.getElementById('code').textContent=c||'코드 없음';
+  // 안드로이드: 앱이 있으면 앱을 열고, 없으면 스토어로 이동합니다.
+  var deep=android
+    ? 'intent://family?c='+c+'#Intent;scheme='+PKG+';package='+PKG+';S.browser_fallback_url='+encodeURIComponent(STORE)+';end'
+    : PKG+'://family?c='+c;
+  document.getElementById('open').href=deep;
+  document.getElementById('store').href=STORE;
+})();
+</script></body></html>
