@@ -28,5 +28,7 @@ a.ghost{background:#E2EFE8;color:#1F7A55}small{color:#7C879E}
     : PKG+'://family?c='+c;
   document.getElementById('open').href=deep;
   document.getElementById('store').href=STORE;
+  // 카카오톡 등 앱 안의 브라우저에서는 버튼을 누르지 않아도 바로 앱을 엽니다.
+  if(c&&android) setTimeout(function(){location.href=deep},400);
 })();
 </script></body></html>
